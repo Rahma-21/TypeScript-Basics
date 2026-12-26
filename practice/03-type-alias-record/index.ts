@@ -12,6 +12,11 @@
 // 5
 
 // Write the types Id, Point and Labels here.
+// type Labels = {draft: string; published:string};
+
+type Labels = {[ key in string]: string};
+type Point = {x:number; y:number};
+type Id = number;
 
 const labels: Labels = { draft: "Draft", published: "Published" };
 const start: Point = { x: 1, y: 2 };

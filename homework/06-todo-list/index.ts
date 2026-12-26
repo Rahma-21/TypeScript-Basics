@@ -22,6 +22,30 @@ interface Todo {
 }
 
 // your code
+function addTodo(todos: Todo[], title: string, priority: Priority): Todo[] {
+  return [...todos, {
+    id: todos.length +1,
+    title: title,
+    done: false,
+    priority: priority
+  }
+];
+}
+
+function toggleTodo(todos: Todo[], id: number): Todo[]{
+ return todos.map((todo) => {
+    if(todo.id === id) {
+      return {...todo,
+        done: !todo.done
+      };
+    }
+    return todo;
+ })
+}
+
+function filterByPriority(todos: Todo[], priority: string): Todo[]{
+  return todos.filter((p) => p.priority === priority)
+}
 
 let todos: Todo[] = [];
 todos = addTodo(todos, "Learn TypeScript", "high");

@@ -9,17 +9,35 @@
 // Expected result:
 // npx tsc --noEmit prints nothing
 
-const nameInput = document.getElementById("name");
-const saveButton = document.querySelector("#save");
+const nameInput = document.getElementById("name") as HTMLInputElement;
+const saveButton = document.querySelector<HTMLButtonElement>("#save")!; // ! --> means we are sure that it must by html button
 const list = document.getElementById("list");
 
 function save(): void {
-  const name = nameInput.value.trim();
+  const name = nameInput && nameInput.value.trim();
+  // const name = nameInput && (nameInput as HTMLInputElement).value.trim();
   const item = document.createElement("li");
 
   item.textContent = name;
-  list.append(item);
-  saveButton.disabled = true;
+  list?.append(item);
+  if(saveButton)saveButton.disabled = true;
 }
 
-saveButton.addEventListener("click", save);
+saveButton?.addEventListener("click", save);
+
+
+// const nameInput = document.getElementById("name") as HTMLInputElement;
+// const saveButton = document.querySelector<HTMLButtonElement>("#save")!; // ! --> means we are sure that it must by html button
+// const list = document.getElementById("list") as HTMLUListElement;
+
+// function save(): void {
+//   const name = nameInput.value.trim();
+//   // const name = nameInput && (nameInput as HTMLInputElement).value.trim();
+//   const item = document.createElement("li");
+
+//   item.textContent = name;
+//   list?.append(item);
+//   if(saveButton)saveButton.disabled = true;
+// }
+
+// saveButton?.addEventListener("click", save);

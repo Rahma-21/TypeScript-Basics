@@ -8,7 +8,6 @@
 //
 // Expected result:
 // Anna 1 delete+edit
-
 interface User {
   readonly id: number;
   name: string;
@@ -16,8 +15,10 @@ interface User {
 
 // Write the interface Admin here.
 
+ interface Admin extends User{ 
+  permissions: string[];
+ }
 function rename(user: User, name: string): void {
-  user.id = 99;
   user.name = name;
 }
 

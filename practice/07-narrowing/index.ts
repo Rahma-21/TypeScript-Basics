@@ -13,7 +13,12 @@
 // No title
 
 function describeId(id: string | number): string {
+  if(typeof id === "string"){
   return "ID:" + id.toUpperCase();
+  }
+  else {
+      return "ID:" + id.toFixed(0);
+  }
 }
 
 function findTitle(titles: string[], index: number): string | undefined {
@@ -22,7 +27,14 @@ function findTitle(titles: string[], index: number): string | undefined {
 
 function printTitle(titles: string[], index: number): void {
   const title = findTitle(titles, index);
+  
+if(typeof title === "string"){
   console.log(title.toUpperCase());
+}
+else{
+   console.log("No title");
+}
+  
 }
 
 console.log(describeId("a7"));

@@ -26,8 +26,50 @@
 // empty
 
 // Step 1: write Status and Book here.
+type Status = "available" | "borrowed";
 
+interface Book{
+    id: number;
+    title: string;
+    author: string;
+    year: number;
+    status: Status;
+    borrowedBy? :string;
+}
 // Steps 2 to 9: write the functions here.
+function addBook(books: Book[], title: string, author: string, year: number): Book[]{
+        return [...books,{
+            id: books.length +1,
+             title: title,
+             author: author,
+             year: year,
+            status:"available"
+        }]
+}
+
+function findByAuthor(books: Book[], author: string): Book[] {
+    return books.filter((book) => book.author === author);
+}
+
+function findById(books: Book[] , id: number): Book[] | undefined {
+    return books.find((book) => book.id === id);
+}
+
+function  borrowBook(books: Book[], id: number, person: string): Book[] {
+   return books.map((book) => {
+    if(book.id === id) {
+        return{ ...book, 
+        id: id,
+        status:  "borrowed",
+        borrowedBy: person
+    };
+ }
+ return book;
+}
+
+function eturnBook(books: Book[] , id: number): Book[]{
+
+} 
 
 let books: Book[] = [];
 books = addBook(books, "Dune", "Frank Herbert", 1965);
