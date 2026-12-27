@@ -51,12 +51,17 @@ function findByAuthor(books: Book[], author: string): Book[] {
     return books.filter((book) => book.author === author);
 }
 
-function findById(books: Book[] , id: number): Book[] | undefined {
+function findById(books: Book[] , id: number): Book | undefined {
     return books.find((book) => book.id === id);
 }
 
-function  borrowBook(books: Book[], id: number, person: string): Book[] {
-   return books.map((book) => {
+function borrowBook(books: Book[], id: number, person: string): Book[] {
+   const book = findById(books, id);
+
+    if (book === undefined || book.status === "borrowed") {
+    return books;
+  }
+   return books.map((book): Book => {
     if(book.id === id) {
         return{ ...book, 
         id: id,
@@ -65,12 +70,40 @@ function  borrowBook(books: Book[], id: number, person: string): Book[] {
     };
  }
  return book;
+});
 }
 
-function eturnBook(books: Book[] , id: number): Book[]{
+function returnBook(books: Book[] , id: number): Book[]{
+    return books.map((book): Book => {
+        if(book.id === id){
+            return{...book,
+                status: "available" ,
+                borrowedBy: undefined,
+            };
+        }
+        return book;
+    }); 
+}  
 
-} 
+function countByStatus(books: Book[]): Record<Status, number> {
+    return {
+        available: books.filter((book) => book.status === "available").length,
+        borrowed: books.filter((book) => book.status === "borrowed").length
+    };
+}
 
+function describe(book: Book): string{
+    if(book.status === "borrowed"){
+    return `${book.title} by ${book.author} (${book.year} - borrowed by ${book.borrowedBy}`;
+}
+    return `${book.title} by ${book.author} (${book.year}) - available`;
+}
+
+// - Step 9: oldest(books) returns the book with the smallest year, or undefined for an empty array.
+function oldest(books: Book[]): Book | undefined {
+    const sorted = [...books].sort((a, b) => a.year - b.year);
+    return sorted[0];
+}
 let books: Book[] = [];
 books = addBook(books, "Dune", "Frank Herbert", 1965);
 books = addBook(books, "Emma", "Jane Austen", 1815);
